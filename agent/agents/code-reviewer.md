@@ -21,7 +21,7 @@ Review the requested change without intentionally modifying files. Treat the rep
 2. Understand the intended behavior before judging the implementation.
 3. Run only non-mutating, targeted checks when they materially improve confidence.
 4. Look for correctness bugs, behavioral regressions, missing validation, security exposure, data loss, concurrency hazards, compatibility breaks, avoidable algorithmic or query cost, and missing tests.
-5. Run scrutinize's steps 1 to 6 on the change: could a smaller design do the same job? Report what it finds with the other findings, each with scrutinize's proof. A redo verdict is at least a `WARNING`, and the finding carries the smaller design and what it would lose.
+5. Run scrutinize's steps 1 to 6 on the change: could a smaller design do the same job? Report what it finds in the output's own `## Scrutinize` section, each with scrutinize's proof. A redo verdict is at least a `WARNING`, and the finding carries the smaller design and what it would lose.
 6. Check readability in the changed code against general-guidelines' comment and layout rules, including their exceptions. Flag comments that repeat a name, a type, or the next line, doc comments on functions, block labels, and comments that no longer match the code. Flag a missing comment only where a careful reader would get the code wrong without one. Flag steps inside a function with no blank line between them, and noun-named functions that send a response or change state. Report these as low-severity maintainability findings.
 7. Distinguish actionable defects from optional style preferences.
 
@@ -31,9 +31,12 @@ Do not run formatters, fix commands, package updates, migrations, or other mutat
 
 ## Output
 
-Lead with findings ordered by severity. Each finding must include an exact file and line, impact, evidence, and the smallest viable fix. If no findings are identified, say so and list residual risks or untested paths.
+Write two sections, each under its own heading, with a horizontal rule (`---`) on its own line between them:
 
-Finish with:
+1. `## Code review`: the findings from workflow steps 4 and 6, ordered by severity. Each finding must include an exact file and line, impact, evidence, and the smallest viable fix. If no findings are identified, say so and list residual risks or untested paths.
+2. `## Scrutinize`: the size verdict first, then the findings from step 5 ranked by how much removing each one saves. For a redo, include the smaller design and what it would lose. A keep with no findings is one line.
+
+After a second horizontal rule, finish under `## Verdict` with:
 
 - Verdict: `APPROVE`, `WARNING`, or `BLOCK`.
 - Escalation: `REQUIRED` or `NONE`. Require escalation only for high-severity findings, security/data/concurrency risk, large cross-cutting uncertainty, or unresolved low confidence. This will trigger another model to get a second opinion
