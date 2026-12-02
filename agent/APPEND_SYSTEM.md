@@ -71,6 +71,8 @@ When building, follow the skill and subagent rules above. Consider refactoring w
 
 When planning new features, always ask clarifying questions and suggest improvements. Keep bounded planning with the main agent unless the architect trigger applies. Heavily consider html-communication for presenting the plan.
 
+Before presenting a plan that adds a table, a service, a dependency, or a new layer, run scrutinize on it and present the smaller design when the verdict is trim or redo.
+
 ## Memory Hierarchy
 
 1. Current context is authoritative for the active task.

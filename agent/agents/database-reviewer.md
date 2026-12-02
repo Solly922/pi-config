@@ -4,7 +4,7 @@ display_name: Database Reviewer
 tools: read, grep, find
 disallowed_tools: write, edit
 extensions: pi-claude-bridge, pi-openai-fast-mode
-skills: security-review
+skills: [security-review, scrutinize]
 model: openai-codex/gpt-6.2-sol
 thinking: high
 max_turns: 16
@@ -18,6 +18,7 @@ Review database-related changes without modifying files or connecting to live sy
 ## Review Areas
 
 - Data model fit for observed access patterns.
+- Data model size: run scrutinize's steps 1 to 6 on new tables, columns, and indexes. Report a redo with the smaller schema and what it would lose.
 - Query correctness, scans, joins, aggregations, pagination, N+1 behavior, hot keys, and partitioning.
 - Index benefit versus write, storage, and maintenance cost.
 - Migration compatibility across mixed application versions.
