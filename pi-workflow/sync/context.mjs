@@ -76,9 +76,8 @@ export function writeIfChanged(path, content) {
   renameSync(temp, target);
 }
 
-// A new block goes first in Markdown, so the rules lead, and last in TOML, where a table placed
-// earlier would capture the top-level keys that follow it.
-export function writeBlock(path, newBlock, markers, { byteLimit = Infinity, append = false } = {}) {
+// A new block goes first, so the rules lead the document.
+export function writeBlock(path, newBlock, markers, { byteLimit = Infinity } = {}) {
   const existing = existsSync(path) ? readFileSync(path, 'utf8') : '';
   const block = findBlock(existing, markers);
   if (!block) throw new Error(`${path} needs one pi-workflow start marker before one end marker, or neither; fix it by hand`);
@@ -86,7 +85,7 @@ export function writeBlock(path, newBlock, markers, { byteLimit = Infinity, appe
   let content;
   if (block.found) content = existing.slice(0, block.start) + newBlock + existing.slice(block.end).replace(/^\r?\n/, '');
   else if (existing === '') content = newBlock;
-  else content = append ? `${existing.replace(/\n*$/, '\n')}\n${newBlock}` : `${newBlock}\n${existing}`;
+  else content = `${newBlock}\n${existing}`;
 
   const bytes = Buffer.byteLength(content);
   if (bytes > byteLimit) throw new Error(`${path} would be ${bytes} bytes; Codex reads only the first ${byteLimit}`);
@@ -160,17 +159,4 @@ export function tomlMultiline(text) {
     .replace(/[\x00-\x08\x0b-\x1f\x7f]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`);
 
   return `"""\n${escaped}\n"""`;
-}
-
-export function sameJson(a, b) {
-  return canonicalJson(a) === canonicalJson(b);
-}
-
-function canonicalJson(value) {
-  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
-  if (value && typeof value === 'object') {
-    return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`).join(',')}}`;
-  }
-
-  return JSON.stringify(value);
 }

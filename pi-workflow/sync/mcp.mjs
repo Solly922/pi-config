@@ -1,9 +1,10 @@
 // MCP servers for native threads: the pi server plus the servers pi itself connects to.
 
 import { join } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 
 import {
-  CLAUDE_ENV, CLAUDE_JSON, DRY_RUN, PI_AGENT, WORKFLOW_DIR, log, readJson, runCli, sameJson, tomlString, warn,
+  CLAUDE_ENV, CLAUDE_JSON, DRY_RUN, PI_AGENT, WORKFLOW_DIR, log, readJson, runCli, tomlString, warn,
 } from './context.mjs';
 
 // Claude's stdio servers carry this variable so sync can tell its entries from the user's own.
@@ -37,7 +38,7 @@ export function syncClaudeServers() {
   for (const [name, server] of Object.entries(MCP_SERVERS)) {
     const wanted = server.url ? { type: 'http', url: server.url } : { type: 'stdio', command: server.command, args: server.args, env: OWNER_ENV };
     const existing = current[name];
-    if (sameJson(existing, wanted)) continue;
+    if (isDeepStrictEqual(existing, wanted)) continue;
 
     if (existing && !isOwnedClaudeServer(existing)) {
       warn(`Claude MCP server ${name} exists and pi-workflow does not manage it; skipped`);

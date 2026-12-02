@@ -90,8 +90,6 @@ function modelFor(harness, preferred) {
   if (model === 'gpt-6.2-astra' || model === 'gpt-6.2-sol') {
     if (effort === 'low') effort = 'medium';
     if (effort === 'max') effort = 'xhigh';
-  } else if (model === 'gpt-6-astra' && ['xhigh', 'max'].includes(effort)) {
-    effort = 'high';
   }
 
   return { model, effort };

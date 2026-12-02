@@ -9,7 +9,7 @@ node ~/.pi/pi-workflow/sync.mjs --root /tmp/preview   # write under another home
 cd ~/.pi/pi-workflow && node --test sync.test.mjs hooks/*.test.mjs mcp/*.test.mjs memory/*.test.mjs extensions/*.test.ts
 ```
 
-Sync reruns by itself: at each Claude or Codex session start, the `sync` hook compares `APPEND_SYSTEM.md`, the agents, `rules/`, the skill source folders, and sync's own code against `~/.cache/pi-workflow-sync.stamp`, and starts a background sync when something is newer (log in `~/.cache/pi-workflow-sync.log`). The session that triggers it keeps what it already loaded, so a change reaches the next session. Run it by hand to apply a change right away. Skill edits need no sync because the skills are symlinked.
+Sync reruns by itself: at each Claude or Codex session start, the `sync` hook compares `APPEND_SYSTEM.md`, the agents, `rules/`, the skill source folders, and sync's own code against `~/.cache/pi-workflow-sync-<profile>.stamp`, and starts a background sync when something is newer (log in `~/.cache/pi-workflow-sync.log`). The session that triggers it keeps what it already loaded, so a change reaches the next session. Run it by hand to apply a change right away. Skill edits need no sync because the skills are symlinked.
 
 | Source | Output |
 | --- | --- |
