@@ -34,7 +34,8 @@ found, say so and infer the list from what callers actually use.
 ## 2. Count what was built
 
 Count the moving parts the work adds or, for an existing feature, owns: tables
-and columns, files, services and processes, dependencies, config options and
+and columns, files, services and processes, state files, processes spawned per
+run, dependencies, config options and
 flags, abstractions (interfaces, base classes, factories, wrappers), background
 jobs, lines. For a plan, count what it proposes.
 
@@ -90,7 +91,10 @@ Every finding cites its proof with `file:line`. No proof, no finding.
   only caller, the upstream validation, the stated load. "Unlikely" is a
   guess. Report a guess only under its own heading, labeled as one.
 - "Unused" needs a search of every caller, including tests, config and
-  dynamic lookups.
+  dynamic lookups. A branch or entry reached through data the user edits
+  (config, agent files) is proven unused only when the repo's history shows the
+  data that reached it was removed. Otherwise it is a guess.
+- A second check stacked on a security check is still a security check.
 - "Reuse X" needs X read in full, and the gap between X and the need stated.
 
 Keep, and leave out of the findings: validation at trust boundaries, error
@@ -100,9 +104,11 @@ design that is shorter but harder to read is not a finding.
 
 ## 7. Verdict and report
 
-- **Keep:** the design is already about the size of the job. Say so in a few
-  lines and stop. A clean result is a valid result.
-- **Trim:** the shape is right, parts of it are extra.
+- **Keep:** the design is already about the size of the job, and the proven
+  extras are under about 5% of its lines. A clean result is a valid result.
+  Give the verdict, the designs you considered and why each lost, then any
+  small trims as findings. Skip the before and after table.
+- **Trim:** the shape is right, and more than about 5% of it is extra.
 - **Redo:** the smaller design removes a whole concept (a table, a service, a
   layer) and still serves every required behavior.
 
