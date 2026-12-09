@@ -1,6 +1,6 @@
 ---
 name: footage-edit
-description: Edit the person's own recordings with free, local tools. Cuts pauses and spoken mistakes after their review, cuts a vertical short from a longer take, then adds captions, music and graphics through HyperFrames, and makes thumbnails from their frames. Use for "edit my recording", "cut a short or reel from this", "remove the pauses, flubs or retakes", or "make a thumbnail for this video". Motion graphics with no footage go to hyperframes.
+description: Edit the person's own recordings with free, local tools. Cuts pauses and spoken mistakes after their review, cuts a vertical short from a longer take, then adds captions, music and graphics through HyperFrames, and makes thumbnails from their frames. Also builds highlight reels, compilations and quick posts from event clips that arrive in batches through the day. Use for "edit my recording", "cut a short or reel from this", "remove the pauses, flubs or retakes", "make a thumbnail for this video", "new clips are in", or "make a highlight reel from today". Motion graphics with no footage go to hyperframes.
 ---
 
 # Footage edit
@@ -22,6 +22,10 @@ Run every command from the project folder.
 
 - `HF` is `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs`, the launcher every HyperFrames skill uses.
 - `FE` is `<SKILLS>/footage-edit/scripts`; `MU` is `<SKILLS>/media-use/scripts`.
+
+## Event clips
+
+Clips from one event that arrive in batches through the day, for a highlight reel, a compilation or quick posts, follow [references/events.md](references/events.md) instead of the steps below. A whole interview from the event still uses these steps.
 
 ## Steps
 

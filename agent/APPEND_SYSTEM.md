@@ -36,7 +36,7 @@ Load the matching skill's `SKILL.md` before acting.
 - No paid services: leave HeyGen signed out and add no API keys. When `HEYGEN_API_BASE` is set, a host pays for HeyGen calls, so ask before any media-use command.
 - Use `media-use resolve` only for `logo`, `grade`, and `lut`, for `sfx` with `--local-only`, or with `--from` for the user's files; its `image`, `video`, `voice`, and `bgm` types fall back to AI generators. Run its audio engine only on the user's own recordings with `bgm.mode: "none"`.
 - Music and other sound effects come from Openverse or another free library under CC0 or CC BY, credited in the project's `credits.md` (footage-edit's `references/music.md`).
-- footage-edit: editing the user's recordings, shorts, and thumbnails. hyperframes: motion graphics with no footage.
+- footage-edit: editing the user's recordings, shorts, thumbnails, and highlight reels from event clips that arrive through the day. hyperframes: motion graphics with no footage.
 
 ## Model Routing
 
