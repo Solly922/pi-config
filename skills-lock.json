@@ -25,11 +25,41 @@
       "skillPath": "skills/soft-skill/SKILL.md",
       "computedHash": "ff7257d91fa767a37b200b4bd6682fae614009c586433122e57c322823ad8f25"
     },
+    "hyperframes": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "computedHash": "4b99c1bcfa2e9c8498ef5b2ae9d8bb83fd92497f7f0aa13b03611a45ead0377a"
+    },
+    "hyperframes-cli": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/hyperframes-cli/SKILL.md",
+      "computedHash": "18cfd7b9ac772c769b579b24180c404610b9fb62ea0297a89e1fc72c7c2c2ac6"
+    },
+    "hyperframes-registry": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "computedHash": "cfcf1f25e3591f334dc98e237daf135c89d68f06c1994a18a621fca5cee1c392"
+    },
+    "media-use": {
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github",
+      "skillPath": "skills/media-use/SKILL.md",
+      "computedHash": "0e863d6f62c1ecf9f8a675436a6fcbf562d762a4a99831261cb7bba9c670a7d2"
+    },
     "minimalist-ui": {
       "source": "Leonxlnx/taste-skill-classics",
       "sourceType": "github",
       "skillPath": "skills/minimalist-skill/SKILL.md",
       "computedHash": "1e37c8db6ad1589730a035a0298d125d3bafb4b9207c024d37b7638008aa1874"
+    },
+    "p5-paint-animation": {
+      "source": "heygen-com/hyperframes-community-skills",
+      "sourceType": "github",
+      "skillPath": "skills/p5-paint-animation/SKILL.md",
+      "computedHash": "8c87b039621913853f1677cbfb0356679774a99552b8437fe0788cb71778cb9e"
     },
     "scroll-craft": {
       "source": "nateherkai/scroll-craft",

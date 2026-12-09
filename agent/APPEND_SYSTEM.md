@@ -30,6 +30,14 @@ Load the matching skill's `SKILL.md` before acting.
 - high-end-visual-design: Only when the user asks for a soft, premium agency look with deliberate depth and spring motion.
 - minimalist-ui: Only when the user asks for restrained editorial minimalism with warm monochrome, flat structure, and muted accents.
 
+## Video
+
+- Video and image work uses the user's own footage, screen recordings, screenshots, and photos first. Generate images, clips, voice, or music with AI only when the user asks for that in the current request.
+- No paid services: leave HeyGen signed out and add no API keys. When `HEYGEN_API_BASE` is set, a host pays for HeyGen calls, so ask before any media-use command.
+- Use `media-use resolve` only for `logo`, `grade`, and `lut`, for `sfx` with `--local-only`, or with `--from` for the user's files; its `image`, `video`, `voice`, and `bgm` types fall back to AI generators. Run its audio engine only on the user's own recordings with `bgm.mode: "none"`.
+- Music and other sound effects come from Openverse or another free library under CC0 or CC BY, credited in the project's `credits.md` (footage-edit's `references/music.md`).
+- footage-edit: editing the user's recordings, shorts, and thumbnails. hyperframes: motion graphics with no footage.
+
 ## Model Routing
 
 By default, you should always use your jev-delegation skill. Sometimes, you might think it's unnecessary, but this is the default and you should ask the user if it's ok not to use it. If the user requests that you don't use it, use the following:
