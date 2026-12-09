@@ -1,5 +1,5 @@
 {
-  "llmModelOverride": "openai-codex/gpt-6.1-sol",
+  "llmModelOverride": "openai-codex/gpt-6.2-sol",
   "llmThinkingOverride": "high",
   "reviewEnabled": true,
   "nudgeInterval": 20,
