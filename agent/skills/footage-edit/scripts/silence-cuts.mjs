@@ -7,8 +7,10 @@
 
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+
+// Sessions run this through ~/.claude/skills symlinks; a plain argv[1] comparison never matched there.
+import { isMainModule } from '../../hyperframes/scripts/lib/main-module.mjs';
 
 // The cutter's own guard: read the file as one local container, never as a playlist or list naming others.
 import { selfContainedInput } from '../../media-use/scripts/lib/literal-media-input.mjs';
@@ -104,7 +106,7 @@ function main() {
   else console.log(ranges.map((range) => `${range.start}-${range.end}`).join(','));
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isMainModule(import.meta.url)) {
   try {
     main();
   } catch (error) {

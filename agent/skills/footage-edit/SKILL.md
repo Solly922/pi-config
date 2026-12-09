@@ -51,7 +51,16 @@ Steps 2 to 5 are one **pass**, and `<pass-dir>` is its folder: `edits/pass-<N>` 
 
    Keep `cut-input.json` away from captions, since its marker is not a spoken word. For a short, on the project video's first pass, now choose the moment with [references/short-clips.md](references/short-clips.md).
 
-3. **Find pauses.** `node FE/silence-cuts.mjs <input>` reads pauses from the audio and prints removal ranges. `--min 0.7` is the shortest pause it cuts and `--keep 0.25` the breath it leaves on each side; `--min 0.5 --keep 0.15` gives a tighter short-form pace. Done when you have the range list.
+3. **Find pauses.** `node FE/silence-cuts.mjs <input>` reads pauses from the audio and prints removal ranges. `--min 0.7` is the shortest pause it cuts and `--keep 0.25` the breath it leaves on each side; `--min 0.5 --keep 0.15` gives a tighter short-form pace.
+
+   In a noisy room it can print nothing, because no pause drops below the `--noise=-35` floor. Then rerun with `--noise=-32`, `-29`, `-26` and so on, stopping at the first that finds pauses, and list any range that could cut into a word:
+
+   ```bash
+   set -o pipefail
+   node FE/silence-cuts.mjs "<input>" --noise=<floor> --json | jq --slurpfile w "<transcriptPath>" '[.ranges[] as $r | select(any($w[0][]; .start >= $r.start - 0.3 and .start < $r.end)) | $r]'
+   ```
+
+   It prints the ranges with a word starting inside them or less than 0.3 s before them, since Parakeet's word ends are unreliable and that word may still be sounding. Drop every one. `pipefail` makes a failed detector exit non-zero instead of printing an empty list. Done when you have the range list, which may be empty.
 
 4. **Review mistakes.** `node FE/find-cut-candidates.mjs <transcriptPath> --out-dir <pass-dir>`, then review with [references/mistakes.md](references/mistakes.md). Done when the person has decided every candidate.
 
@@ -74,17 +83,40 @@ Steps 2 to 5 are one **pass**, and `<pass-dir>` is its folder: `edits/pass-<N>` 
 
    Run the next pass on `<pass-dir>/cut.mp4`. With the pauses gone, Parakeet often hears stutters it smoothed over in the full recording.
 
+   Once that pass has transcribed `cut.mp4`, check this pass's splices against the words it meant to keep. For each splice, take the last word of `cut-input.json` that starts inside the kept segment before it and the first word that starts inside the segment after it. Both should be in the new transcript within about 0.5 s of the splice, which is each strip time above plus 0.2 s. A missing word was clipped by the cut. An extra short word there can be a click, which the person should listen for.
+
 6. **Point the project at the final cut.** The final cut is the last pass's input, and its transcript is the caption source. In `index.html`, set the `a-roll` video's `src` to that file and set `data-duration` on it and on `#root` to its duration.
 
 7. **Build.** Follow /hyperframes for the composition:
-   - captions from the final transcript, per its `references/captions.md`
+   - plain subtitles for speech: `node FE/subtitles.mjs <final transcript> > subtitles.html` writes one timed clip per short phrase. Paste them after the `a-roll` video and add this CSS; lint's `timeline_track_too_dense` warning on them is expected. In a portrait project, keep them inside the safe zone in /hyperframes `references/types/vertical.md`.
+
+     ```css
+     .sub { position: absolute; left: 0; right: 0; bottom: 100px; text-align: center; }
+     .sub span { display: inline-block; padding: 6px 22px 10px; border-radius: 10px; background: rgba(0, 0, 0, 0.38); color: #fff; font: 700 60px/1.2 Inter, sans-serif; }
+     ```
+
+   - styled or animated captions instead, when the person asks, per /hyperframes `references/captions.md`
    - titles, lower thirds and transitions from /hyperframes-registry
    - B-roll from the person's own clips and screen recordings, copied into `assets/`
    - music and sound effects from [references/music.md](references/music.md)
    - optionally, painted or handwritten treatments of their photos and clips from /p5-paint-animation
 
-8. **Render and review.** Run `HF check`, then `HF render --quality draft`. Review the draft with `HF snapshot --review` for the overlays and scenes, and with `HF audio <render> --json` for loudness. Transcribe the render and compare its words with the caption transcript; a missing last word means a cut clipped it. Render the final with the default quality. Done when `check` passes and the render's transcript has every caption word.
+8. **Render and review.** Run `HF check`, then `HF render --sdr --quality draft -o renders/draft.mp4`. `--sdr` stops one HDR phone clip from turning the whole render into 10-bit HDR, which renders several times slower. Review the draft with `HF snapshot --review` for the overlays and scenes.
 
-9. **Deliver.** Give the absolute path of the final MP4, and `credits.md` when music, sound effects or other licensed media are in it. Say which checks were measured (loudness, transcript, frames) and that nothing was listened to.
+   Run `HF transcribe renders/draft.mp4 --dir renders --json` and check that the last three words of `renders/transcript.json` match the final transcript's; a missing one means the render or a cut lost the ending. A second transcription hears some words differently, so don't compare the rest word for word. Step 5's splice check covers the cuts.
+
+   Render the final with `HF render --sdr -o renders/final.mp4` and measure it with `HF audio renders/final.mp4 --json`. With or without music, aim for about −16 LUFS (−18 to −14 is fine) with a true peak at or below −1 dBTP; [references/music.md](references/music.md) covers balancing music under speech. When it misses, normalize the finished file in two passes, which copies the picture untouched:
+
+   ```bash
+   set -o pipefail
+   m=$(ffmpeg -hide_banner -i renders/final.mp4 -af loudnorm=I=-16:TP=-2:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p') \
+     && jq -e '[.input_i, .input_tp, .input_lra, .input_thresh, .target_offset] | map(tonumber? // null) | all(. != null and isinfinite == false and isnan == false)' <<<"$m" > /dev/null \
+     && ffmpeg -v error -y -i renders/final.mp4 -c:v copy -af "loudnorm=I=-16:TP=-2:LRA=11:measured_I=$(jq -r .input_i <<<"$m"):measured_TP=$(jq -r .input_tp <<<"$m"):measured_LRA=$(jq -r .input_lra <<<"$m"):measured_thresh=$(jq -r .input_thresh <<<"$m"):offset=$(jq -r .target_offset <<<"$m")" -ar 48000 -c:a aac -b:a 192k renders/final-loud.mp4 \
+     || echo "loudness normalization failed: renders/final.mp4 is missing, silent, or unreadable" >&2
+   ```
+
+   The middle check stops it when the measurement is missing or infinite, as it is for silent audio. Measure `renders/final-loud.mp4` again with `HF audio`; the AAC encode moves the result slightly. In testing it took a −23 LUFS interview to −17.1 LUFS at −1.3 dBTP. Done when `check` passes, the last words match, and the delivered file's loudness is in range.
+
+9. **Deliver.** Give the absolute path of the final MP4 (`final-loud.mp4` when step 8 normalized it), and `credits.md` when music, sound effects or other licensed media are in it. Say which checks were measured (loudness, transcript, frames) and that nothing was listened to.
 
 For a thumbnail or other still from the footage, use [references/stills.md](references/stills.md).

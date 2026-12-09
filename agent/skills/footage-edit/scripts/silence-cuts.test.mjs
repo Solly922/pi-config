@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 import { cutRanges, parseSilences } from './silence-cuts.mjs';
 
@@ -30,4 +35,19 @@ test('cutRanges keeps a breath around speech, trims the lead-in and tail, and sk
     { start: 4.387, end: 5.64 },
     { start: 28.046, end: 30.933 },
   ]);
+});
+
+test('it runs through a symlink, as sessions call it from ~/.claude/skills', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'silence-cuts-'));
+  const link = join(dir, 'silence-cuts.mjs');
+  symlinkSync(fileURLToPath(new URL('./silence-cuts.mjs', import.meta.url)), link);
+
+  try {
+    const run = spawnSync(process.execPath, [link], { encoding: 'utf8' });
+
+    assert.equal(run.status, 1);
+    assert.match(run.stderr, /usage: silence-cuts\.mjs/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

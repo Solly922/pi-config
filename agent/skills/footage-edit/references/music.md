@@ -33,4 +33,4 @@ Add each recording to `credits.md` in the project: title, creator, source page, 
 
 ## Mix
 
-Place the track as an audio clip and duck it under speech as media-use's `references/mixing.md` describes. Check the render with `HF audio <render> --json`; aim for about −16 to −14 LUFS with true peak at or below −1 dBTP.
+Place the track as an audio clip and duck it under speech as media-use's `references/mixing.md` describes. Check the render with `HF audio <render> --json` against the loudness target in SKILL.md's step 8, which also normalizes a final that misses it.

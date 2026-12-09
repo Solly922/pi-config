@@ -64,7 +64,7 @@ When the person says new clips are in, run these from `<event>`.
 
    Times are seconds in the source clip. Tag each moment race, interview, funny or hype, and add a tag only when the person wants to pick by it. A clip with nothing usable gets its heading and `- nothing usable`, so the next batch skips it.
 
-   A soundbite quotes its words and starts just before its first word's `start`. It ends 0.3 s after its last word's `end`, unless that word lasts over about 0.8 s: Parakeet stretches a word's end across the pause after it, as SKILL.md's step 2 says. Then end it 0.6 s after that word's `start`. Event audio is too noisy for `silence-cuts.mjs` to find the pause; it found none in a gym interview even at `--noise=-20`.
+   A soundbite quotes its words and starts just before its first word's `start`. It ends 0.3 s after its last word's `end`, unless that word lasts over about 0.8 s: Parakeet stretches a word's end across the pause after it, as SKILL.md's step 2 says. Then end it 0.6 s after that word's `start`. That is quicker than finding the pause in noisy event audio, which needs SKILL.md's step 3 with a raised noise floor; keep that for whole interviews.
 
    Show the person the new sections. Done when they confirm or correct them.
 
@@ -107,14 +107,14 @@ It lists the moments in order and flags a late first moment, gaps or overlaps, c
 
 - **Highlight reel.** Moments in event order unless the person picks another, mostly 2 to 6 s each, with music under CC0 or CC BY from [music.md](music.md).
 - **Funny or high-energy cut.** Moments tagged funny or hype. Choose a CC0 or CC BY track with [music.md](music.md), get its beat times with `HF beats assets/music/<track> --json`, and set each moment's duration so its cut lands on a beat.
-- **Interview.** A soundbite is a moment like any other, with a name caption. A whole interview is a project of its own, `<event>/interview-<name>`, made by SKILL.md's steps 1 to 9 with `incoming/<file>` as the source, which cuts its pauses and flubs.
+- **Interview.** A soundbite is a moment like any other, with a name caption. A whole interview is a project of its own, `<event>/interview-<name>`, made by SKILL.md's steps 1 to 9 with `incoming/<file>` as the source, which cuts its pauses and flubs. Its `## <file>` heading in `moments.md` gets the line `- whole interview: interview-<name>`; the heading is what keeps the next batch from listing it as new.
 - **Quick post.** A small output with one event's moments or one soundbite.
 
 ## Watch, render and deliver
 
 - In an output's folder, `HF preview --background` opens Studio, which reloads after every edit. The person can click a clip and say what to change; `HF preview --selection --json` tells you which clip they mean. Studio can stall while scrubbing a clip whose keyframes are far apart, but the render is unaffected. Stop it with `HF preview --stop` when done.
 - Pass `--sdr` to every render unless the person asks for HDR. Otherwise one HDR phone clip turns the whole render into 10-bit HEVC HDR, which took 4.7 times as long in testing. `--sdr` converts HDR clips for ordinary screens.
-- Draft: `HF check`, then `HF render --sdr --quality draft -o renders/draft.mp4`. In testing a draft took roughly as long as the video: 11 s for a 4.5 s post, 30 s for a 34 s reel. Re-rendering the whole reel after every batch gets slower as it grows, so between batches let the person watch in Studio, and render when they want a file.
-- Review the draft with `HF snapshot --review` for the captions and with `HF audio renders/draft.mp4 --json`; with music, aim for −16 to −14 LUFS and a true peak at or below −1 dBTP. Look at the frame on each side of every cut. When the output has soundbites, run `HF transcribe renders/draft.mp4 --dir renders --json` and confirm each quote's last three words are in `renders/transcript.json`; a missing last word means its out point clipped it. A second pass often hears the middle of a quote differently, so compare only the ending. Done when `check` passes, every quote is whole, and the person approves the draft.
-- Final: `HF render --sdr -o renders/final.mp4`. Deliver its absolute path and `credits.md` as SKILL.md's step 9 says.
+- Draft: `HF check`, then `HF render --sdr --quality draft -o renders/draft-<n>.mp4`, numbering each batch's draft (`draft-1.mp4`, `draft-2.mp4`) so earlier ones stay for comparison. In testing a draft took roughly as long as the video: 11 s for a 4.5 s post, 30 s for a 34 s reel. Re-rendering the whole reel after every batch gets slower as it grows, so between batches let the person watch in Studio, and render when they want a file.
+- Review the draft with `HF snapshot --review` for the captions. Look at the frame on each side of every cut. When the output has soundbites, run `HF transcribe renders/draft-<n>.mp4 --dir renders --json` and confirm each quote's last three words are in `renders/transcript.json`; a missing last word means its out point clipped it. A second pass often hears the middle of a quote differently, so compare only the ending. Done when `check` passes, every quote is whole, and the person approves the draft.
+- Final: `HF render --sdr -o renders/final.mp4`. Measure its loudness and normalize it when it misses, as SKILL.md's step 8 says, then deliver as step 9 says.
 - A clip that renders stretched or sideways carries an unusual rotation flag. From the output's folder, make an upright copy with `mkdir -p assets && ffmpeg -i "incoming/<file>" -c:a copy "assets/<file>-upright.mp4"`, and point its moments at `assets/<file>-upright.mp4`.
