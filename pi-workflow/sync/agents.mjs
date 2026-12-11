@@ -39,8 +39,8 @@ export function syncAgents() {
   }
 }
 
-function parseAgent(file) {
-  const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(readFileSync(file, 'utf8'));
+export function parseAgent(file, text = readFileSync(file, 'utf8')) {
+  const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(text);
   if (!match) throw new Error(`${file} has no frontmatter`);
 
   const fields = {};

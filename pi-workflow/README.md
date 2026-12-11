@@ -6,7 +6,7 @@ Turns the pi config in `~/.pi/agent` into Claude Code and Codex config, so nativ
 node ~/.pi/pi-workflow/sync.mjs             # write the config
 node ~/.pi/pi-workflow/sync.mjs --dry-run   # list changes only
 node ~/.pi/pi-workflow/sync.mjs --root /tmp/preview   # write under another home
-cd ~/.pi/pi-workflow && node --test sync.test.mjs hooks/*.test.mjs mcp/*.test.mjs memory/*.test.mjs extensions/*.test.ts
+cd ~/.pi/pi-workflow && node --test
 ```
 
 Sync reruns by itself: at each Claude or Codex session start, the `sync` hook compares `APPEND_SYSTEM.md`, the agents, `rules/`, the skill source folders, and sync's own code against `~/.cache/pi-workflow-sync-<profile>.stamp`, and starts a background sync when something is newer (log in `~/.cache/pi-workflow-sync.log`). The session that triggers it keeps what it already loaded, so a change reaches the next session. Run it by hand to apply a change right away. Skill edits need no sync because the skills are symlinked.
@@ -25,6 +25,22 @@ Each file in `rules/` starts with the `## ` heading of the `APPEND_SYSTEM.md` se
 
 An agent whose preferred model is on the other provider gets a fallback model taken from the Model Routing table: `claude-sonnet-5-5` in Claude Code, `gpt-6.3-astra` in Codex. That copy only runs when `delegate_task` is unavailable, outside T3 Code.
 
+## Check a model change
+
+After retiring a model, run sync, then pass its old bare ID to the read-only check. Use `--root HOME` on both commands to check a preview. Sync preserves the user-owned Codex default, so a clean sync can still leave a stale model in place.
+
+```sh
+cd ~/.pi
+node pi-workflow/sync.mjs
+node pi-workflow/jev/check-migration.mjs OLD_MODEL_ID
+```
+
+The check lists file paths and line numbers in Pi, Jev, the native rules and agents, and the top-level Codex model setting. Give it only IDs retired everywhere. A direct agent can intentionally use a model outside Jev's catalog.
+
+To refresh Artificial Analysis scores, run `node pi-workflow/jev/refresh.mjs` from the repo root. Review the proposed values, then add `--write` to replace the benchmark blocks. The command checks each release against the Intelligence Index version in the config notes and validates the resulting Jev candidates offline. Missing task times stay unknown. If the Index changes, verify the new revision across all releases before updating the note and refreshing all rows together.
+
+Pi loads `web_search` from `pi-web-access`. The exact exclusion in `agent/settings.json` keeps the other Omarchy extensions enabled. Check stderr as well as the exit status of `pi --offline --list-models` after changing extensions.
+
 ## Set up on another machine
 
 Sync builds every path from the machine's own home folder, so the username can differ. Git carries the rules, skills, agents, pi settings, the Jev config, and this folder. It does not carry logins, installed pi packages, memory, or `agent/bin/`.
@@ -34,6 +50,7 @@ Sync builds every path from the machine's own home folder, so the username can d
 3. Clone the repo to `~/.pi` with `git clone https://github.com/Solly922/pi-config.git ~/.pi`, or `git pull` if it is already there.
 4. Install pi with its installer, `curl -fsSL https://pi.dev/install.sh | sh`, not with npm: pi-workflow loads pi from the installer's release folder. Run `pi` once so it installs the packages listed in `settings.json`, then `/login` to OpenAI Codex (the memory model and Jev's usage check) and any other provider you use.
 5. Run `node ~/.pi/pi-workflow/sync.mjs`, restart T3, and start a new thread.
+6. Enable the pre-push hook with `git -C ~/.pi config --local core.hooksPath .githooks`. It validates the Jev config at each pushed branch tip and runs `node --test` in the local `pi-workflow` directory. Both checks use the installed Pi packages. The hook makes no Artificial Analysis or Jev API calls.
 
 Optional:
 

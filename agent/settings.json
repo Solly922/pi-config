@@ -76,7 +76,8 @@
     "debugLog": false
   },
   "extensions": [
-    "-builtin:mcp"
+    "-builtin:mcp",
+    "-extensions/omarchy/extensions/web-search.ts"
   ],
   "tuiMode": "fullscreen",
   "extensionChangelogVersions": {

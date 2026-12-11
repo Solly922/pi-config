@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+# A pushed branch tip can differ from the working copy that runs the tests.
+while read -r local_ref local_oid remote_ref remote_oid; do
+  case "$remote_ref" in
+    refs/heads/*) ;;
+    *) continue ;;
+  esac
+  [ "$local_ref" != "(delete)" ] || continue
+  node pi-workflow/jev/validate.mjs "$local_oid"
+done
+
+cd pi-workflow
+exec node --test

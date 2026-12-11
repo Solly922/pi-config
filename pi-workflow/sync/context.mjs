@@ -31,13 +31,13 @@ export const TOML_MARKERS = { start: '# pi-workflow:start', end: '# pi-workflow:
 const CLI_TIMEOUT_MS = 20_000;
 
 function rootArgument() {
-  const index = process.argv.indexOf('--root');
+  const index = process.argv.findIndex(arg => arg === '--root' || arg.startsWith('--root='));
   if (index === -1) return undefined;
 
-  const root = process.argv[index + 1];
+  const root = process.argv[index] === '--root' ? process.argv[index + 1] : process.argv[index].slice('--root='.length);
   if (root && !root.startsWith('--')) return root;
 
-  console.error('pi-workflow sync failed: --root needs a directory');
+  console.error('pi-workflow: --root needs a directory');
   process.exit(2);
 }
 
