@@ -50,7 +50,7 @@ test('sync writes native rules, agents, and skills without touching files it doe
 
   assert.equal(readFileSync(join(root, '.claude', 'agents', 'architect.md'), 'utf8'), 'mine\n');
   const drafter = readFileSync(join(root, '.codex', 'agents', 'drafter.toml'), 'utf8');
-  assert.match(drafter, /^model = "gpt-6\.2-astra"\nmodel_reasoning_effort = "xhigh"$/m);
+  assert.match(drafter, /^model = "gpt-6\.3-astra"\nmodel_reasoning_effort = "xhigh"$/m);
 
   assert.equal(existsSync(join(root, 'outside.md')), false);
   assert.match(first.stderr, /architect\.md exists and pi-workflow does not manage it/);

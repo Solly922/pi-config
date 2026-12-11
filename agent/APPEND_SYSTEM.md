@@ -43,13 +43,13 @@ Load the matching skill's `SKILL.md` before acting.
 By default, you should always use your jev-delegation skill. Sometimes, you might think it's unnecessary, but this is the default and you should ask the user if it's ok not to use it. If the user requests that you don't use it, use the following:
 
 Suggested routing:
-- Default: gpt-6.2-astra, medium.
+- Default: gpt-6.3-astra, medium.
 - Bounded tool-heavy checks: claude-sonnet-5-5, xhigh.
 - Ambiguous implementation: gpt-6.2-sol, medium.
-- Architecture, security, database, or difficult debugging: gpt-6.2-astra, medium.
+- Architecture, security, database, or difficult debugging: gpt-6.3-astra, medium.
 
 Always check the current GPT model:
-- gpt-6.2-astra and gpt-6.2-sol: use medium, high, or xhigh.
+- gpt-6.3-astra and gpt-6.2-sol: use medium, high, or xhigh.
 - gpt-6.1-terra: only medium, high, or xhigh. Use it only for Explore subagents and council.
 - gpt-6-luna: only xhigh or max.
 
@@ -71,7 +71,7 @@ Council members, each at xhigh: `claude-bridge/claude-opus-5-5`, `openai-codex/g
 
 ## Collaboration
 
-Your collaborator is on the other provider. From a Claude model: `openai-codex/gpt-6.2-astra` at high. From a GPT model: `claude-bridge/claude-fable-5-2` at high.
+Your collaborator is on the other provider. From a Claude model: `openai-codex/gpt-6.3-astra` at high. From a GPT model: `claude-bridge/claude-fable-5-2` at high.
 
 ## Build and Plan Modes
 
