@@ -17,7 +17,7 @@
       "id": "openai-codex/gpt-6.3-astra",
       "tier": "expert",
       "strengths": ["frontend-design", "frontend-implementation", "3d-design", "3d-implementation", "vision-and-image-understanding", "complex-coding", "difficult-debugging", "scientific-reasoning", "computer-use", "professional-documents"],
-      "weaknesses": ["higher-cost-per-task-than-sol", "task-time-not-yet-measured", "can-overreport-issues-in-code-review"],
+      "weaknesses": ["higher-cost-per-task-than-sol", "can-overreport-issues-in-code-review"],
       "thinking": { "supported": ["medium", "high", "xhigh"], "default": "high" },
       "routing": {
         "preferWhen": ["task_requires_ui_design_or_frontend_implementation", "task_requires_3d_design_or_implementation", "task_requires_vision_or_image_understanding", "task_requires_substantial_implementation", "task_requires_difficult_debugging", "task_requires_scientific_reasoning", "task_requires_computer_use", "task_requires_professional_documents"],
@@ -26,11 +26,11 @@
       },
       "benchmarks": {
         "artificialAnalysis": {
-          "intelligenceIndex": 61.1, "costPerTask": 1.95,
+          "intelligenceIndex": 61.1, "costPerTask": 1.95, "minutesPerTask": 4.2,
           "byThinking": {
-            "medium": { "intelligenceIndex": 57.2, "costPerTask": 1.01 },
-            "high": { "intelligenceIndex": 61.1, "costPerTask": 1.95 },
-            "xhigh": { "intelligenceIndex": 62.2, "costPerTask": 2.74 }
+            "medium": { "intelligenceIndex": 57.2, "costPerTask": 1.01, "minutesPerTask": 2.3 },
+            "high": { "intelligenceIndex": 61.1, "costPerTask": 1.95, "minutesPerTask": 4.2 },
+            "xhigh": { "intelligenceIndex": 62.2, "costPerTask": 2.74, "minutesPerTask": 5.8 }
           }
         }
       },
@@ -73,7 +73,7 @@
         "artificialAnalysis": {
           "intelligenceIndex": 51.8, "costPerTask": 3.46, "minutesPerTask": 9.2,
           "byThinking": {
-            "medium": { "intelligenceIndex": 48.3, "costPerTask": 2.45, "minutesPerTask": 6.7 },
+            "medium": { "intelligenceIndex": 48.3, "costPerTask": 2.45, "minutesPerTask": 6.8 },
             "high": { "intelligenceIndex": 51.8, "costPerTask": 3.46, "minutesPerTask": 9.2 },
             "xhigh": { "intelligenceIndex": 57.5, "costPerTask": 6.05, "minutesPerTask": 15.5 }
           }
@@ -94,10 +94,10 @@
       },
       "benchmarks": {
         "artificialAnalysis": {
-          "intelligenceIndex": 61.9, "costPerTask": 9.08, "minutesPerTask": 15.3,
+          "intelligenceIndex": 61.9, "costPerTask": 9.08, "minutesPerTask": 15.4,
           "byThinking": {
             "medium": { "intelligenceIndex": 56.3, "costPerTask": 3.80, "minutesPerTask": 6.8 },
-            "high": { "intelligenceIndex": 61.9, "costPerTask": 9.08, "minutesPerTask": 15.3 }
+            "high": { "intelligenceIndex": 61.9, "costPerTask": 9.08, "minutesPerTask": 15.4 }
           }
         }
       },
