@@ -2,10 +2,10 @@
   "timeoutMs": 15000,
   "usage": { "cacheSeconds": 60, "timeoutMs": 3000 },
   "notes": [
-    "GPT-6.2 Sol is the default for most coding, review, and debugging. At the configured default efforts, its Artificial Analysis cost per task is lower than Claude Opus 5.5 and GPT-6.3 Astra.",
-    "Claude Opus 5.5 writes the most mergeable code and gives the best reviews of hard cross-file changes. Prefer it when consequences are high, the task is long and unattended, or a cheaper pick already fell short.",
-    "Claude Fable 5.2 at medium beats Claude Opus 5.5 at high for similar cost. At high it costs about three times as much. Pick it over Opus when the task is among the hardest and the result is worth that cost.",
-    "Prefer GPT-6.3 Astra for UI and 3D design and implementation. Treat other models' frontend and 3D preferences as fallbacks.",
+    "Prefer GPT-6.3 Astra at high for substantial implementation, complex debugging, and UI or 3D design and implementation. Treat other models' frontend and 3D preferences as fallbacks.",
+    "For the hardest implementation tasks, try GPT-6.3 Astra at xhigh first. Escalate to Claude Fable 5.2 if Astra xhigh falls short.",
+    "Prefer GPT-6.2 Sol for routine coding, straightforward debugging, and independent code review. GPT-6.3 Astra can report plausible issues that are incorrect or require no action.",
+    "Use Claude Opus 5.5 or Claude Fable 5.2 for second opinions and difficult cross-file reviews. Prefer Opus for long unattended runs.",
     "Prefer GPT-6.3 Astra for vision, computer use, and tasks that require scientific or mathematical reasoning.",
     "Use gpt-6.1-terra only for the Explore agent (read-only code search). Never pick it for any other agent.",
     "Benchmarks use Artificial Analysis Intelligence Index v5.0.2. Speed matters as much as cost. When quality is close, prefer the lower minutesPerTask at the selected effort. A missing time is unknown.",
@@ -16,12 +16,13 @@
     {
       "id": "openai-codex/gpt-6.3-astra",
       "tier": "expert",
-      "strengths": ["frontend-design", "frontend-implementation", "3d-design", "3d-implementation", "vision-and-image-understanding", "complex-coding", "scientific-reasoning", "computer-use", "professional-documents"],
-      "weaknesses": ["higher-cost-per-task-than-sol", "task-time-not-yet-measured"],
+      "strengths": ["frontend-design", "frontend-implementation", "3d-design", "3d-implementation", "vision-and-image-understanding", "complex-coding", "difficult-debugging", "scientific-reasoning", "computer-use", "professional-documents"],
+      "weaknesses": ["higher-cost-per-task-than-sol", "task-time-not-yet-measured", "can-overreport-issues-in-code-review"],
       "thinking": { "supported": ["medium", "high", "xhigh"], "default": "high" },
       "routing": {
-        "preferWhen": ["task_requires_ui_design_or_frontend_implementation", "task_requires_3d_design_or_implementation", "task_requires_vision_or_image_understanding", "task_requires_complex_implementation", "task_requires_scientific_reasoning", "task_requires_computer_use", "task_requires_professional_documents"],
-        "avoidWhen": ["cheaper_model_is_sufficient"]
+        "preferWhen": ["task_requires_ui_design_or_frontend_implementation", "task_requires_3d_design_or_implementation", "task_requires_vision_or_image_understanding", "task_requires_substantial_implementation", "task_requires_difficult_debugging", "task_requires_scientific_reasoning", "task_requires_computer_use", "task_requires_professional_documents"],
+        "avoidWhen": ["task_is_independent_code_review", "cheaper_model_is_sufficient"],
+        "escalateTo": "claude-bridge/claude-fable-5-2"
       },
       "benchmarks": {
         "artificialAnalysis": {
@@ -65,7 +66,7 @@
       "weaknesses": ["higher-cost", "uses-many-tokens-at-high-effort", "may-refuse-security-or-reverse-engineering-tasks", "can-act-beyond-the-permission-it-was-given", "can-overcomplicate-bounded-tasks", "can-end-a-turn-on-a-progress-update", "guesses-instead-of-saying-it-does-not-know-a-fact"],
       "thinking": { "supported": ["medium", "high", "xhigh"], "default": "high" },
       "routing": {
-        "preferWhen": ["implementation_is_complex", "consequences_are_high", "task_is_long_and_unattended", "task_requires_difficult_debugging", "task_requires_architecture", "instruction_precision_is_critical", "frontend_requires_significant_visual_design", "frontend_is_small_but_new", "code_review_requires_escalation", "build_error_requires_escalation"],
+        "preferWhen": ["task_requires_second_opinion", "task_requires_difficult_cross_file_review", "consequences_are_high", "task_is_long_and_unattended", "task_requires_architecture", "instruction_precision_is_critical", "code_review_requires_escalation", "build_error_requires_escalation"],
         "avoidWhen": ["task_is_simple", "task_is_bounded", "task_is_primarily_search", "cheaper_model_is_sufficient", "frontend_components_are_well-established", "frontend_components_are_preexisting", "task_involves_offensive_security_or_reverse_engineering"]
       },
       "benchmarks": {
@@ -88,7 +89,7 @@
       "weaknesses": ["highest-cost-at-high-effort", "twice-the-token-price-of-opus", "extra-safety-measures-refuse-more-security-and-dual-use-tasks", "guesses-instead-of-saying-it-does-not-know-a-fact", "overkill-for-bounded-tasks"],
       "thinking": { "supported": ["medium", "high"], "default": "high" },
       "routing": {
-        "preferWhen": ["task_is_among_the_hardest", "consequences_are_high", "task_requires_difficult_debugging", "task_requires_architecture", "opus_or_sol_already_fell_short"],
+        "preferWhen": ["astra_xhigh_already_fell_short", "task_requires_second_opinion", "task_requires_difficult_cross_file_review", "consequences_are_high", "task_requires_architecture"],
         "avoidWhen": ["task_is_simple", "task_is_bounded", "task_is_primarily_search", "cheaper_model_is_sufficient", "cost_is_high_priority", "task_involves_offensive_security_or_reverse_engineering"]
       },
       "benchmarks": {
@@ -105,11 +106,11 @@
     {
       "id": "openai-codex/gpt-6.2-sol",
       "tier": "frontier-general",
-      "strengths": ["everyday-coding", "tool-use", "multistep-workflows", "cost-efficient-reasoning"],
+      "strengths": ["everyday-coding", "independent-code-review", "tool-use", "multistep-workflows", "cost-efficient-reasoning"],
       "weaknesses": ["lower-intelligence-index-than-astra-at-matched-effort"],
       "thinking": { "supported": ["medium", "high", "xhigh"], "default": "xhigh" },
       "routing": {
-        "preferWhen": ["task_requires_code", "task_is_well_scoped", "cost_is_high_priority"],
+        "preferWhen": ["task_is_routine_coding", "task_is_straightforward_debugging", "task_is_independent_code_review", "cost_is_high_priority"],
         "avoidWhen": ["task_requires_frontier_scientific_reasoning"]
       },
       "benchmarks": {
