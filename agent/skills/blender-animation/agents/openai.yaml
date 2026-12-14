@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Animation"
+  short_description: "Animate and review movement, grips and camera timing"
+  default_prompt: "Use $blender-animation to review this shot for weight transfer, foot sliding, hand contact and camera timing."

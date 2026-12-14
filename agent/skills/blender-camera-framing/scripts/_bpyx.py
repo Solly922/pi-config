@@ -1,0 +1,1 @@
+../../blender-core/scripts/_bpyx.py

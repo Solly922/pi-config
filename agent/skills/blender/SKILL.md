@@ -13,6 +13,20 @@ Tested on Blender 5.3. The Python API changes between releases, so on another ve
 blender -b --factory-startup --python-expr "import bpy; print([p.identifier for p in bpy.types.BevelModifier.bl_rna.properties])"
 ```
 
+## Choose a specialist
+
+Load the relevant skill for the current task. Keep this skill for the build script, renders, mesh checks and export.
+
+| Task | Skill |
+|---|---|
+| Inspect a saved scene, list tools or check CLI flags | `blender-core` |
+| Block a shot, animate a gait or grip, check timing and contact | `blender-animation` |
+| Fit a camera or verify margins and clipping across frames | `blender-camera-framing` |
+| Fit Rigify, bind meshes, fix weights or test joint deformation | `blender-character-rigging` |
+| Build or verify expressions, visemes and corrective shapes | `blender-facial-shapekeys` |
+| Inspect sockets or build a procedural modifier | `blender-geometry-nodes` |
+| Re-import a delivery and compare scale, skin, morphs or motion | `blender-interchange-qa` |
+
 ## Work as a build script
 
 Write one `build.py` per asset that starts from an empty scene, builds everything, and saves a `.blend`. Refining means editing the script and rerunning it, so every pass is reproducible and the script is the source of truth.
