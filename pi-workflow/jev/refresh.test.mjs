@@ -99,6 +99,25 @@ test('small measured costs and times stay positive after rounding', async t => {
   assert.ok(artificialAnalysis.minutesPerTask > 0);
 });
 
+test('an unscored release can stay unknown without a version but cannot import unversioned scores', async t => {
+  const { path, source } = createFixture(t);
+  const unknown = { intelligenceIndex: null, costPerTask: null };
+  const config = JSON.parse(source);
+  config.models[0].benchmarks.artificialAnalysis = { ...unknown, byThinking: { medium: unknown, high: unknown } };
+  const unversioned = rows => fetchPages(page(rows).replace('intelligenceIndexDescription', 'absent'));
+  const rows = [medium, high].map(({ id, shortName, release, effort }) =>
+    ({ id, shortName, release, effort, intelligenceIndex: null }));
+
+  await assert.rejects(refresh(path, { fetcher: unversioned(rows) }), /no version/);
+  writeFileSync(path, JSON.stringify(config, null, 2));
+  await assert.rejects(refresh(path, { fetcher: unversioned([medium, high]) }), /no version/);
+  await refresh(path, { fetcher: unversioned(rows), write: true });
+
+  const [first, second] = JSON.parse(readFileSync(path)).models;
+  assert.deepEqual(first.benchmarks, config.models[0].benchmarks);
+  assert.equal(second.benchmarks.artificialAnalysis.intelligenceIndex, 55.7);
+});
+
 test('a bad release or effort blocks the entire write', async t => {
   const { path, source } = createFixture(t);
   for (const [html, reason] of [

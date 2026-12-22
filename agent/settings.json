@@ -2,7 +2,7 @@
   "lastChangelogVersion": "1.5.0",
   "theme": "everforest-dark-hard",
   "defaultProvider": "claude-bridge",
-  "defaultModel": "claude-opus-5-5",
+  "defaultModel": "claude-opus-5-6",
   "defaultThinkingLevel": "xhigh",
   "defaultTools": [
     "+codemode"

@@ -15,7 +15,7 @@ const sources = [
 function modelPattern(id) {
   if (!/^[a-z0-9][a-z0-9._-]*$/i.test(id)) throw new Error(`Expected a bare model ID, got ${JSON.stringify(id)}`);
 
-  // Routing notes use display names such as "GPT-6.3 Astra" and "Claude Opus 5.5".
+  // Routing notes use display names such as "GPT-6.3 Astra" and "Claude Opus 5.6".
   const name = id.replace(/[.-]/g, (separator, i) => {
     if (separator === '.') return '[.]';
     return /\d/.test(id[i - 1]) && /\d/.test(id[i + 1]) ? '[-.]' : '[- ]';

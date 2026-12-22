@@ -12,8 +12,8 @@ function releaseVariants(html, version) {
   // The same page links to announcements for older Index versions.
   const descriptions = flight.matchAll(/"intelligenceIndexDescription":\s*"Artificial Analysis Intelligence Index (v[\d.]+)(?=\s|")/g);
   const versions = new Set(Array.from(descriptions, match => match[1]));
-  if (versions.size !== 1 || !versions.has(version)) {
-    throw new Error(`Expected Intelligence Index ${version}, found ${[...versions].join(', ') || 'no version'}`);
+  if (versions.size && (versions.size !== 1 || !versions.has(version))) {
+    throw new Error(`Expected Intelligence Index ${version}, found ${[...versions].join(', ')}`);
   }
 
   const variants = [];
@@ -28,7 +28,7 @@ function releaseVariants(html, version) {
     });
   }
 
-  return variants;
+  return { variants, versioned: versions.has(version) };
 }
 
 function rounded(value, decimals) {
@@ -36,9 +36,16 @@ function rounded(value, decimals) {
   return value > 0 && Number(result) === 0 ? value.toPrecision(2) : result;
 }
 
-function metrics(variants, slug, level) {
+function metrics({ variants, versioned }, slug, level, current) {
   const matches = variants.filter(v => v?.release?.slug === slug && v.effort?.slug === level);
   const [variant] = matches;
+
+  // AA omits the Index description for unscored releases. Keep only confirmed unknowns.
+  const unscored = variant?.intelligenceIndex === null && variant.intelligenceIndexCostPerTask == null &&
+    variant.intelligenceIndexTimePerTask == null && current?.intelligenceIndex === null &&
+    current.costPerTask === null && current.minutesPerTask == null;
+  if (!versioned && !unscored) throw new Error('Expected Intelligence Index description, found no version');
+
   if (typeof variant?.id !== 'string' || !variant.id || matches.some(v => !isDeepStrictEqual(v, variant))) {
     throw new Error(`Missing or ambiguous ${level} variant`);
   }
@@ -46,6 +53,8 @@ function metrics(variants, slug, level) {
   if (!variant.release.name || variant.shortName !== `${variant.release.name} (${level})`) {
     throw new Error(`Mismatched ${level} variant name`);
   }
+
+  if (unscored) return '"intelligenceIndex": null, "costPerTask": null';
 
   const { intelligenceIndex, intelligenceIndexTimePerTask: seconds } = variant;
   const cost = variant.intelligenceIndexCostPerTask?.cost?.total;
@@ -60,7 +69,7 @@ function metrics(variants, slug, level) {
   return row;
 }
 
-async function fetchRows({ id, thinking }, version, fetcher) {
+async function fetchRows({ id, thinking, benchmarks }, version, fetcher) {
   if (!/^[^/\s]+\/[a-z0-9.-]+$/.test(id)) throw new Error(`Invalid model ID ${id}`);
   const slug = id.split('/')[1].replaceAll('.', '-');
 
@@ -70,8 +79,10 @@ async function fetchRows({ id, thinking }, version, fetcher) {
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-    const variants = releaseVariants(await response.text(), version);
-    return Object.fromEntries(thinking.supported.map(level => [level, metrics(variants, slug, level)]));
+    const release = releaseVariants(await response.text(), version);
+    const current = benchmarks.artificialAnalysis.byThinking;
+
+    return Object.fromEntries(thinking.supported.map(level => [level, metrics(release, slug, level, current?.[level])]));
   } catch (error) {
     throw new Error(`${id}: ${error.message}`, { cause: error });
   }

@@ -5,10 +5,10 @@
     "Prefer GPT-6.3 Astra at high for substantial implementation, complex debugging, and UI or 3D design and implementation. Treat other models' frontend and 3D preferences as fallbacks.",
     "For the hardest implementation tasks, try GPT-6.3 Astra at xhigh first. Escalate to Claude Fable 5.2 if Astra xhigh falls short.",
     "Prefer GPT-6.2 Sol for routine coding, straightforward debugging, and independent code review. GPT-6.3 Astra can report plausible issues that are incorrect or require no action.",
-    "Use Claude Opus 5.5 or Claude Fable 5.2 for second opinions and difficult cross-file reviews. Prefer Opus for long unattended runs.",
+    "Use Claude Opus 5.6 or Claude Fable 5.2 for second opinions and difficult cross-file reviews. Prefer Opus high for long unattended runs and performance audits. Reserve xhigh for deeper investigation. Avoid Opus for copywriting and quick iterations.",
     "Prefer GPT-6.3 Astra for vision, computer use, and tasks that require scientific or mathematical reasoning.",
     "Use gpt-6.1-terra only for the Explore agent (read-only code search). Never pick it for any other agent.",
-    "Benchmarks use Artificial Analysis Intelligence Index v5.0.2. Speed matters as much as cost. When quality is close, prefer the lower minutesPerTask at the selected effort. A missing time is unknown.",
+    "Benchmarks use Artificial Analysis Intelligence Index v5.1. Speed matters as much as cost. When quality is close, prefer the lower minutesPerTask at the selected effort. A missing time is unknown.",
     "Use GPT-6.2 Sol for defensive security code reviews and remediation."
   ],
 
@@ -26,11 +26,11 @@
       },
       "benchmarks": {
         "artificialAnalysis": {
-          "intelligenceIndex": 61.1, "costPerTask": 1.95, "minutesPerTask": 4.2,
+          "intelligenceIndex": 57.6, "costPerTask": 2.39, "minutesPerTask": 5.2,
           "byThinking": {
-            "medium": { "intelligenceIndex": 57.2, "costPerTask": 1.01, "minutesPerTask": 2.3 },
-            "high": { "intelligenceIndex": 61.1, "costPerTask": 1.95, "minutesPerTask": 4.2 },
-            "xhigh": { "intelligenceIndex": 62.2, "costPerTask": 2.74, "minutesPerTask": 5.8 }
+            "medium": { "intelligenceIndex": 53.7, "costPerTask": 1.20, "minutesPerTask": 3.0 },
+            "high": { "intelligenceIndex": 57.6, "costPerTask": 2.39, "minutesPerTask": 5.2 },
+            "xhigh": { "intelligenceIndex": 58.9, "costPerTask": 3.37, "minutesPerTask": 7.6 }
           }
         }
       },
@@ -48,11 +48,11 @@
       },
       "benchmarks": {
         "artificialAnalysis": {
-          "intelligenceIndex": 54.9, "costPerTask": 3.45, "minutesPerTask": 8.7,
+          "intelligenceIndex": null, "costPerTask": null,
           "byThinking": {
-            "low": { "intelligenceIndex": 43.5, "costPerTask": 1.54, "minutesPerTask": 3.1 },
-            "medium": { "intelligenceIndex": 51.7, "costPerTask": 3.00, "minutesPerTask": 6.4 },
-            "high": { "intelligenceIndex": 54.9, "costPerTask": 3.45, "minutesPerTask": 8.7 }
+            "low": { "intelligenceIndex": null, "costPerTask": null },
+            "medium": { "intelligenceIndex": null, "costPerTask": null },
+            "high": { "intelligenceIndex": null, "costPerTask": null }
           }
         }
       },
@@ -60,27 +60,26 @@
       "grades": { "frontend": 7, "writing": 8, "debugging": 9, "3D": 8, "coding": 9, "code-review": 8 }
     },
     {
-      "id": "claude-bridge/claude-opus-5-5",
+      "id": "claude-bridge/claude-opus-5-6",
       "tier": "expert",
-      "strengths": ["most-mergeable-code", "complex-implementation", "hard-cross-file-code-review", "debugging-and-failure-analysis", "long-unattended-agentic-runs", "architecture", "planning", "instruction-following", "high-risk-reasoning", "frontend-design", "3d-design", "3d-implementation", "writing"],
-      "weaknesses": ["higher-cost", "uses-many-tokens-at-high-effort", "may-refuse-security-or-reverse-engineering-tasks", "can-act-beyond-the-permission-it-was-given", "can-overcomplicate-bounded-tasks", "can-end-a-turn-on-a-progress-update", "guesses-instead-of-saying-it-does-not-know-a-fact"],
+      "strengths": ["long-unattended-agentic-runs", "performance-audits-and-optimization", "complex-implementation", "tool-assisted-code-review", "debugging-and-failure-analysis", "architecture", "creative-game-design", "frontend-design", "3d-design"],
+      "weaknesses": ["slow-interactive-iteration", "can-bury-important-caveats", "weak-product-copy", "inconsistent-human-3d-modeling", "may-refuse-security-or-reverse-engineering-tasks"],
       "thinking": { "supported": ["medium", "high", "xhigh"], "default": "high" },
       "routing": {
-        "preferWhen": ["task_requires_second_opinion", "task_requires_difficult_cross_file_review", "consequences_are_high", "task_is_long_and_unattended", "task_requires_architecture", "instruction_precision_is_critical", "code_review_requires_escalation", "build_error_requires_escalation"],
-        "avoidWhen": ["task_is_simple", "task_is_bounded", "task_is_primarily_search", "cheaper_model_is_sufficient", "frontend_components_are_well-established", "frontend_components_are_preexisting", "task_involves_offensive_security_or_reverse_engineering"]
+        "preferWhen": ["task_requires_second_opinion", "task_requires_difficult_cross_file_review", "consequences_are_high", "task_is_long_and_unattended", "task_requires_performance_audit", "task_requires_architecture", "task_requires_creative_game_design", "code_review_requires_escalation", "build_error_requires_escalation"],
+        "avoidWhen": ["task_is_simple", "task_is_bounded", "task_is_primarily_search", "cheaper_model_is_sufficient", "task_requires_product_copy", "fast_iteration_is_critical", "frontend_components_are_well-established", "frontend_components_are_preexisting", "task_involves_offensive_security_or_reverse_engineering"]
       },
       "benchmarks": {
         "artificialAnalysis": {
-          "intelligenceIndex": 51.8, "costPerTask": 3.46, "minutesPerTask": 9.2,
+          "intelligenceIndex": 61.2, "costPerTask": 2.20, "minutesPerTask": 5.7,
           "byThinking": {
-            "medium": { "intelligenceIndex": 48.3, "costPerTask": 2.45, "minutesPerTask": 6.8 },
-            "high": { "intelligenceIndex": 51.8, "costPerTask": 3.46, "minutesPerTask": 9.2 },
-            "xhigh": { "intelligenceIndex": 57.5, "costPerTask": 6.05, "minutesPerTask": 15.5 }
+            "medium": { "intelligenceIndex": 58.9, "costPerTask": 1.62, "minutesPerTask": 4.6 },
+            "high": { "intelligenceIndex": 61.2, "costPerTask": 2.20, "minutesPerTask": 5.7 },
+            "xhigh": { "intelligenceIndex": 62.0, "costPerTask": 3.48, "minutesPerTask": 8.8 }
           }
         }
       },
-      "usage": { "source": "claude" },
-      "grades": { "frontend": 9, "writing": 9, "debugging": 9, "3D": 9, "coding": 9, "code-review": 10 }
+      "usage": { "source": "claude" }
     },
     {
       "id": "claude-bridge/claude-fable-5-2",
@@ -94,10 +93,10 @@
       },
       "benchmarks": {
         "artificialAnalysis": {
-          "intelligenceIndex": 61.9, "costPerTask": 9.08, "minutesPerTask": 15.4,
+          "intelligenceIndex": 58.1, "costPerTask": 11.00, "minutesPerTask": 18.7,
           "byThinking": {
-            "medium": { "intelligenceIndex": 56.3, "costPerTask": 3.80, "minutesPerTask": 6.8 },
-            "high": { "intelligenceIndex": 61.9, "costPerTask": 9.08, "minutesPerTask": 15.4 }
+            "medium": { "intelligenceIndex": 53.5, "costPerTask": 4.61, "minutesPerTask": 8.6 },
+            "high": { "intelligenceIndex": 58.1, "costPerTask": 11.00, "minutesPerTask": 18.7 }
           }
         }
       },
@@ -115,11 +114,11 @@
       },
       "benchmarks": {
         "artificialAnalysis": {
-          "intelligenceIndex": 55.6, "costPerTask": 0.65, "minutesPerTask": 7.3,
+          "intelligenceIndex": 51.8, "costPerTask": 0.73, "minutesPerTask": 6.7,
           "byThinking": {
-            "medium": { "intelligenceIndex": 52.4, "costPerTask": 0.41, "minutesPerTask": 4.0 },
-            "high": { "intelligenceIndex": 54.8, "costPerTask": 0.56, "minutesPerTask": 6.3 },
-            "xhigh": { "intelligenceIndex": 55.6, "costPerTask": 0.65, "minutesPerTask": 7.3 }
+            "medium": { "intelligenceIndex": 47.9, "costPerTask": 0.47, "minutesPerTask": 4.1 },
+            "high": { "intelligenceIndex": 51.1, "costPerTask": 0.65, "minutesPerTask": 5.8 },
+            "xhigh": { "intelligenceIndex": 51.8, "costPerTask": 0.73, "minutesPerTask": 6.7 }
           }
         }
       },
@@ -135,13 +134,13 @@
       "routing": {
         "preferWhen": ["task_requires_writing_or_documents", "task_is_drafting", "frontend_requires_polish", "frontend_components_are_well-established", "fast_iteration_on_frontend_or_documents_is_valuable"],
         "avoidWhen": ["task_is_trivial", "task_requires_code_review", "task_requires_difficult_debugging", "task_requires_high-consequence-architecture", "task_requires_sustained_open-ended_judgment"],
-        "escalateTo": "claude-bridge/claude-opus-5-5"
+        "escalateTo": "claude-bridge/claude-opus-5-6"
       },
       "benchmarks": {
         "artificialAnalysis": {
-          "intelligenceIndex": 49.9, "costPerTask": 4.09, "minutesPerTask": 14.6,
+          "intelligenceIndex": 46.4, "costPerTask": 4.96, "minutesPerTask": 18.4,
           "byThinking": {
-            "xhigh": { "intelligenceIndex": 49.9, "costPerTask": 4.09, "minutesPerTask": 14.6 }
+            "xhigh": { "intelligenceIndex": 46.4, "costPerTask": 4.96, "minutesPerTask": 18.4 }
           }
         }
       },
@@ -160,11 +159,11 @@
       },
       "benchmarks": {
         "artificialAnalysis": {
-          "intelligenceIndex": 45.3, "costPerTask": 0.40, "minutesPerTask": 7.2,
+          "intelligenceIndex": 41.1, "costPerTask": 0.46, "minutesPerTask": 8.5,
           "byThinking": {
-            "medium": { "intelligenceIndex": 38.1, "costPerTask": 0.17, "minutesPerTask": 3.1 },
-            "high": { "intelligenceIndex": 42.5, "costPerTask": 0.26, "minutesPerTask": 4.7 },
-            "xhigh": { "intelligenceIndex": 45.3, "costPerTask": 0.40, "minutesPerTask": 7.2 }
+            "medium": { "intelligenceIndex": 33.7, "costPerTask": 0.20, "minutesPerTask": 4.0 },
+            "high": { "intelligenceIndex": 37.9, "costPerTask": 0.31, "minutesPerTask": 5.7 },
+            "xhigh": { "intelligenceIndex": 41.1, "costPerTask": 0.46, "minutesPerTask": 8.5 }
           }
         }
       },
@@ -182,10 +181,10 @@
       },
       "benchmarks": {
         "artificialAnalysis": {
-          "intelligenceIndex": 24.6, "costPerTask": 0.34, "minutesPerTask": 4.2,
+          "intelligenceIndex": 22.1, "costPerTask": 0.46, "minutesPerTask": 5.1,
           "byThinking": {
-            "low": { "intelligenceIndex": 18.6, "costPerTask": 0.12, "minutesPerTask": 2.2 },
-            "medium": { "intelligenceIndex": 24.6, "costPerTask": 0.34, "minutesPerTask": 4.2 }
+            "low": { "intelligenceIndex": 17.2, "costPerTask": 0.18, "minutesPerTask": 2.9 },
+            "medium": { "intelligenceIndex": 22.1, "costPerTask": 0.46, "minutesPerTask": 5.1 }
           }
         }
       },

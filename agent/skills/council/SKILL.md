@@ -45,7 +45,7 @@ Rounds: 2
 
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
-| Claude Opus 5.5 | 72/100 | 90/100 |
+| Claude Opus 5.6 | 72/100 | 90/100 |
 | GPT-6.2 Sol | 80/100 | 95/100 |
 | GPT-6.1 Terra | 70/100 | 88/100 |
 ```

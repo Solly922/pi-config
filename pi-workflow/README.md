@@ -37,7 +37,9 @@ node pi-workflow/jev/check-migration.mjs OLD_MODEL_ID
 
 The check lists file paths and line numbers in Pi, Jev, the native rules and agents, and the top-level Codex model setting. Give it only IDs retired everywhere. A direct agent can intentionally use a model outside Jev's catalog.
 
-To refresh Artificial Analysis scores, run `node pi-workflow/jev/refresh.mjs` from the repo root. Review the proposed values, then add `--write` to replace the benchmark blocks. The command checks each release against the Intelligence Index version in the config notes and validates the resulting Jev candidates offline. Missing task times stay unknown. If the Index changes, verify the new revision across all releases before updating the note and refreshing all rows together.
+To refresh Artificial Analysis scores, run `node pi-workflow/jev/refresh.mjs` from the repo root. Review the proposed values, then add `--write` to replace the benchmark blocks. The command checks each score against the Intelligence Index version in the config notes and validates the resulting Jev candidates offline. Missing task times stay unknown.
+
+If the Index changes, verify the new revision across all scored releases before updating the note and refreshing all rows together. When Artificial Analysis drops a release's scores, confirm that each effort has a null Index and no cost or time. Set the Index and cost to null and remove the time for those efforts and the model default. The refresh accepts an unversioned page only when every configured effort is already unscored and the page confirms it.
 
 Pi loads `web_search` from `pi-web-access`. The exact exclusion in `agent/settings.json` keeps the other Omarchy extensions enabled. Check stderr as well as the exit status of `pi --offline --list-models` after changing extensions.
 
