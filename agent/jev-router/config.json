@@ -126,26 +126,25 @@
       "fast": true
     },
     {
-      "id": "claude-bridge/claude-sonnet-5-5",
+      "id": "claude-bridge/claude-sonnet-5-6",
       "tier": "frontier-general",
-      "strengths": ["writing", "document-generation", "knowledge-work", "fastest-frontier-output", "ui-polish", "small-well-specified-frontend-tasks", "fast-iteration-on-frontend-and-documents"],
-      "weaknesses": ["costs-more-than-opus-at-high-for-a-lower-score", "noisier-code-reviews-than-opus-and-sol", "adds-unrequested-tests-docs-and-files", "guesses-instead-of-saying-it-does-not-know-a-fact", "less-capable-than-opus-on-open-ended-judgment", "less-preferred-than-opus-for-high-consequence-work", "higher-risk-cybersecurity-requests-fall-back-to-sonnet-5"],
+      "strengths": ["focused-tool-use", "verifying-changes-with-tests", "build-and-type-error-fixes", "document-drafting-and-review", "ui-prototyping", "ui-polish"],
+      "weaknesses": ["xhigh-costs-more-and-takes-longer-than-opus-high-for-a-lower-index", "lower-review-score-than-sol-on-theos-evalboard"],
       "thinking": { "supported": ["xhigh"], "default": "xhigh" },
       "routing": {
-        "preferWhen": ["task_requires_writing_or_documents", "task_is_drafting", "frontend_requires_polish", "frontend_components_are_well-established", "fast_iteration_on_frontend_or_documents_is_valuable"],
-        "avoidWhen": ["task_is_trivial", "task_requires_code_review", "task_requires_difficult_debugging", "task_requires_high-consequence-architecture", "task_requires_sustained_open-ended_judgment"],
+        "preferWhen": ["task_is_a_bounded_tool_heavy_check", "task_requires_a_focused_build_fix", "task_requires_writing_or_documents", "task_is_drafting", "frontend_requires_polish", "frontend_components_are_well-established"],
+        "avoidWhen": ["task_is_trivial", "task_is_independent_code_review", "task_requires_difficult_debugging", "task_requires_high-consequence-architecture", "task_requires_sustained_open-ended_judgment", "speed_is_important", "cost_is_high_priority"],
         "escalateTo": "claude-bridge/claude-opus-5-6"
       },
       "benchmarks": {
         "artificialAnalysis": {
-          "intelligenceIndex": 46.4, "costPerTask": 4.96, "minutesPerTask": 18.4,
+          "intelligenceIndex": 57.4, "costPerTask": 2.83, "minutesPerTask": 10.3,
           "byThinking": {
-            "xhigh": { "intelligenceIndex": 46.4, "costPerTask": 4.96, "minutesPerTask": 18.4 }
+            "xhigh": { "intelligenceIndex": 57.4, "costPerTask": 2.83, "minutesPerTask": 10.3 }
           }
         }
       },
-      "usage": { "source": "claude" },
-      "grades": { "frontend": 8, "writing": 9, "debugging": 8, "3D": 8, "coding": 8, "code-review": 7 }
+      "usage": { "source": "claude" }
     },
     {
       "id": "openai-codex/gpt-6.1-terra",

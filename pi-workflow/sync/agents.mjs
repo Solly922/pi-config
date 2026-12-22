@@ -13,7 +13,7 @@ const CODEX_AGENTS = join(CODEX_HOME, 'agents');
 const PROVIDERS = { 'claude-bridge': 'claudeAgent', anthropic: 'claudeAgent', 'openai-codex': 'codex', 'openai-codex-fast': 'codex' };
 // An agent whose preferred model is on the other provider runs on these when delegate_task is
 // unavailable. Both come from the Model Routing table: Sonnet for bounded checks, Astra by default.
-const FALLBACK_MODELS = { claudeAgent: 'claude-sonnet-5-5', codex: 'gpt-6.3-astra' };
+const FALLBACK_MODELS = { claudeAgent: 'claude-sonnet-5-6', codex: 'gpt-6.3-astra' };
 const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
 const CLAUDE_TOOLS = { read: 'Read', grep: 'Grep', find: 'Glob', ls: 'Glob', bash: 'Bash', write: 'Write', edit: 'Edit' };
 

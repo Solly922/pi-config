@@ -44,7 +44,7 @@ By default, you should always use your jev-delegation skill. Sometimes, you migh
 
 Suggested routing:
 - Default: gpt-6.3-astra, medium.
-- Bounded tool-heavy checks: claude-sonnet-5-5, xhigh.
+- Bounded tool-heavy checks: claude-sonnet-5-6, xhigh.
 - Ambiguous implementation: gpt-6.2-sol, medium.
 - Architecture, security, database, or difficult debugging: gpt-6.3-astra, medium.
 

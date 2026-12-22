@@ -3,7 +3,7 @@ description: Creates UI quickly
 display_name: Drafter
 tools: read, write, edit, bash, grep, find
 skills: [html-communication, frontend-design]
-model: claude-bridge/claude-sonnet-5-5
+model: claude-bridge/claude-sonnet-5-6
 thinking: xhigh
 max_turns: 50
 prompt_mode: replace

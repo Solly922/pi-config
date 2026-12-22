@@ -5,7 +5,7 @@ By default, you should always use your jev-delegation skill. Sometimes, you migh
 | Work | Target |
 | --- | --- |
 | Default | `codex` / `gpt-6.3-astra`, medium |
-| Bounded tool-heavy checks | `claudeAgent` / `claude-sonnet-5-5`, xhigh |
+| Bounded tool-heavy checks | `claudeAgent` / `claude-sonnet-5-6`, xhigh |
 | Ambiguous implementation | `codex` / `gpt-6.2-sol`, medium |
 | Architecture, security, database, or difficult debugging | `codex` / `gpt-6.3-astra`, medium |
 | Explore subagents | `codex` / `gpt-6.1-terra`, xhigh |

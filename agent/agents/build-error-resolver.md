@@ -3,7 +3,7 @@ description: Resolves build, compilation, type, module, and configuration errors
 display_name: Build Error Resolver
 tools: read, write, edit, bash, grep, find
 skills: verification-loop
-model: claude-bridge/claude-sonnet-5-5
+model: claude-bridge/claude-sonnet-5-6
 thinking: xhigh
 max_turns: 20
 prompt_mode: replace
